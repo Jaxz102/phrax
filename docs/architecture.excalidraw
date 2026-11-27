@@ -1,0 +1,4725 @@
+{
+ "type": "excalidraw",
+ "version": 2,
+ "source": "https://excalidraw.com",
+ "elements": [
+  {
+   "type": "text",
+   "id": "title",
+   "x": 40,
+   "y": 30,
+   "width": 1145,
+   "height": 45,
+   "text": "Phrax: how Slack threads become Claude agent sessions",
+   "originalText": "Phrax: how Slack threads become Claude agent sessions",
+   "fontSize": 36,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "summary",
+   "x": 40,
+   "y": 88,
+   "width": 1420,
+   "height": 20,
+   "text": "one Node 24 process · Slack event → firstDelivery() → threadQueues[key] → runTurn() → query({ resume }) → Claude ⇄ tools (sandboxed) → reply in the same thread",
+   "originalText": "one Node 24 process · Slack event → firstDelivery() → threadQueues[key] → runTurn() → query({ resume }) → Claude ⇄ tools (sandboxed) → reply in the same thread",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdrA",
+   "x": 40,
+   "y": 150,
+   "width": 119,
+   "height": 28,
+   "text": "1 · SLACK",
+   "originalText": "1 · SLACK",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6d28d9",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "subA",
+   "x": 40,
+   "y": 182,
+   "width": 172,
+   "height": 16,
+   "text": "events in, replies out",
+   "originalText": "events in, replies out",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "user",
+   "x": 130,
+   "y": 215,
+   "width": 240,
+   "height": 70,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#ede9fe",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "user_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_user_mock"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "user_t",
+   "x": 196,
+   "y": 238.75,
+   "width": 108,
+   "height": 22.5,
+   "text": "Slack user",
+   "originalText": "Slack user",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "user"
+  },
+  {
+   "type": "arrow",
+   "id": "a_user_mock",
+   "x": 250,
+   "y": 287,
+   "width": 0,
+   "height": 51,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     51
+    ]
+   ],
+   "strokeColor": "#6d28d9",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "user",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "mock",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "mock",
+   "x": 40,
+   "y": 340,
+   "width": 420,
+   "height": 360,
+   "strokeColor": "#94a3b8",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_user_mock"
+    },
+    {
+     "type": "arrow",
+     "id": "a_mock_dia"
+    },
+    {
+     "type": "arrow",
+     "id": "a_reply"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "m_hdr",
+   "x": 60,
+   "y": 352,
+   "width": 176,
+   "height": 17.5,
+   "text": "#eng-backend · thread",
+   "originalText": "#eng-backend · thread",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "line",
+   "id": "m_sep",
+   "x": 40,
+   "y": 382,
+   "width": 420,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     420,
+     0
+    ]
+   ],
+   "strokeColor": "#cbd5e1",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "m1_av",
+   "x": 60,
+   "y": 400,
+   "width": 24,
+   "height": 24,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#c4b5fd",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m1_n",
+   "x": 96,
+   "y": 398,
+   "width": 25,
+   "height": 17.5,
+   "text": "dev",
+   "originalText": "dev",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m1_t",
+   "x": 96,
+   "y": 418,
+   "width": 294,
+   "height": 17.5,
+   "text": "@Phrax why is the login test flaky?",
+   "originalText": "@Phrax why is the login test flaky?",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "m2_av",
+   "x": 60,
+   "y": 462,
+   "width": 24,
+   "height": 24,
+   "strokeColor": "#047857",
+   "backgroundColor": "#6ee7b7",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m2_n",
+   "x": 96,
+   "y": 460,
+   "width": 42,
+   "height": 17.5,
+   "text": "Phrax",
+   "originalText": "Phrax",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "m2_status",
+   "x": 96,
+   "y": 482,
+   "width": 320,
+   "height": 34,
+   "strokeColor": "#cbd5e1",
+   "backgroundColor": "#f1f5f9",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "m2_status_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "m2_status_t",
+   "x": 142.5,
+   "y": 490.25,
+   "width": 227,
+   "height": 17.5,
+   "text": "Working… Run the test suite",
+   "originalText": "Working… Run the test suite",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "m2_status"
+  },
+  {
+   "type": "text",
+   "id": "m2_note",
+   "x": 96,
+   "y": 521,
+   "width": 266,
+   "height": 15,
+   "text": "status message, edited ≤ once per 3 s",
+   "originalText": "status message, edited ≤ once per 3 s",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "m3_av",
+   "x": 60,
+   "y": 554,
+   "width": 24,
+   "height": 24,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#c4b5fd",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m3_n",
+   "x": 96,
+   "y": 552,
+   "width": 25,
+   "height": 17.5,
+   "text": "dev",
+   "originalText": "dev",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m3_t",
+   "x": 96,
+   "y": 572,
+   "width": 244,
+   "height": 17.5,
+   "text": "nice, can you open a fix too?",
+   "originalText": "nice, can you open a fix too?",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m3_note",
+   "x": 96,
+   "y": 592,
+   "width": 252,
+   "height": 15,
+   "text": "no @mention needed: thread is known",
+   "originalText": "no @mention needed: thread is known",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6d28d9",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "m4_av",
+   "x": 60,
+   "y": 626,
+   "width": 24,
+   "height": 24,
+   "strokeColor": "#047857",
+   "backgroundColor": "#6ee7b7",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m4_n",
+   "x": 96,
+   "y": 624,
+   "width": 42,
+   "height": 17.5,
+   "text": "Phrax",
+   "originalText": "Phrax",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "m4_t",
+   "x": 96,
+   "y": 644,
+   "width": 344,
+   "height": 17.5,
+   "text": "Race in session setup, fixed in ./backend",
+   "originalText": "Race in session setup, fixed in ./backend",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "ev_box",
+   "x": 40,
+   "y": 760,
+   "width": 420,
+   "height": 175,
+   "strokeColor": "#1e293b",
+   "backgroundColor": "#1e293b",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "ev_c",
+   "x": 60,
+   "y": 775,
+   "width": 281,
+   "height": 16.25,
+   "text": "// Slack event → Inbound  (index.ts)",
+   "originalText": "// Slack event → Inbound  (index.ts)",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#94a3b8",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "ev_t",
+   "x": 60,
+   "y": 797,
+   "width": 343,
+   "height": 113.75,
+   "text": "{\n  eventId:  body.event_id,\n  teamId:   body.team_id,\n  channel:  \"C07ENG\",\n  threadTs: event.thread_ts ?? event.ts,\n  text:     \"why is the login test flaky?\"\n}",
+   "originalText": "{\n  eventId:  body.event_id,\n  teamId:   body.team_id,\n  channel:  \"C07ENG\",\n  threadTs: event.thread_ts ?? event.ts,\n  text:     \"why is the login test flaky?\"\n}",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e2e8f0",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "flt_h",
+   "x": 40,
+   "y": 975,
+   "width": 240,
+   "height": 20,
+   "text": "Which messages wake Phrax",
+   "originalText": "Which messages wake Phrax",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "flt_t",
+   "x": 40,
+   "y": 1003,
+   "width": 340,
+   "height": 97.5,
+   "text": "✓ app_mention → strip <@BOT>, handle()\n✓ message in a DM (channel_type: \"im\")\n✓ message in a thread already in state\n✕ bot_id, subtype, or empty text\n✕ text containing <@BOT>: it also arrives\n   as app_mention, so it would run twice",
+   "originalText": "✓ app_mention → strip <@BOT>, handle()\n✓ message in a DM (channel_type: \"im\")\n✓ message in a thread already in state\n✕ bot_id, subtype, or empty text\n✕ text containing <@BOT>: it also arrives\n   as app_mention, so it would run twice",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdrB",
+   "x": 540,
+   "y": 150,
+   "width": 343,
+   "height": 28,
+   "text": "2 · BOLT APP  src/index.ts",
+   "originalText": "2 · BOLT APP  src/index.ts",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e40af",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "subB",
+   "x": 540,
+   "y": 182,
+   "width": 289,
+   "height": 16,
+   "text": "dedupe · route · serialize per thread",
+   "originalText": "dedupe · route · serialize per thread",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_mock_dia",
+   "x": 462,
+   "y": 415,
+   "width": 216,
+   "height": 128,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     216,
+     -128
+    ]
+   ],
+   "strokeColor": "#6d28d9",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "mock",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "dia",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_mock_dia_l",
+   "x": 478,
+   "y": 298,
+   "width": 86,
+   "height": 32.5,
+   "text": "app_mention\nmessage",
+   "originalText": "app_mention\nmessage",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6d28d9",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "diamond",
+   "id": "dia",
+   "x": 680,
+   "y": 210,
+   "width": 300,
+   "height": 150,
+   "strokeColor": "#b45309",
+   "backgroundColor": "#fef3c7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "dia_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_mock_dia"
+    },
+    {
+     "type": "arrow",
+     "id": "a_dia_key"
+    },
+    {
+     "type": "arrow",
+     "id": "a_dup"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "dia_t",
+   "x": 776,
+   "y": 266.25,
+   "width": 108,
+   "height": 37.5,
+   "text": "event_id\nseen before?",
+   "originalText": "event_id\nseen before?",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "dia"
+  },
+  {
+   "type": "arrow",
+   "id": "a_dup",
+   "x": 982,
+   "y": 285,
+   "width": 100,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     100,
+     0
+    ]
+   ],
+   "strokeColor": "#b45309",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "bar",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "dia",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": null
+  },
+  {
+   "type": "text",
+   "id": "dup_l",
+   "x": 992,
+   "y": 262,
+   "width": 72,
+   "height": 15,
+   "text": "yes → drop",
+   "originalText": "yes → drop",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#b45309",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "dup_d",
+   "x": 992,
+   "y": 298,
+   "width": 180,
+   "height": 45,
+   "text": "Slack retries deliveries;\nfirstDelivery() keeps\nthe last 1,000 ids",
+   "originalText": "Slack retries deliveries;\nfirstDelivery() keeps\nthe last 1,000 ids",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "no_l",
+   "x": 842,
+   "y": 366,
+   "width": 15,
+   "height": 15,
+   "text": "no",
+   "originalText": "no",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#b45309",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_dia_key",
+   "x": 830,
+   "y": 362,
+   "width": 0,
+   "height": 36,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     36
+    ]
+   ],
+   "strokeColor": "#1e40af",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "dia",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "key",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "key",
+   "x": 640,
+   "y": 400,
+   "width": 380,
+   "height": 56,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#dbeafe",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "key_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_dia_key"
+    },
+    {
+     "type": "arrow",
+     "id": "a_key_q"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "key_t",
+   "x": 700.5,
+   "y": 418,
+   "width": 259,
+   "height": 20,
+   "text": "key = team:channel:threadTs",
+   "originalText": "key = team:channel:threadTs",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "key"
+  },
+  {
+   "type": "arrow",
+   "id": "a_key_q",
+   "x": 830,
+   "y": 458,
+   "width": 0,
+   "height": 40,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     40
+    ]
+   ],
+   "strokeColor": "#1e40af",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "key",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "queue",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "queue",
+   "x": 540,
+   "y": 500,
+   "width": 660,
+   "height": 340,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#eff6ff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_key_q"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "q_t",
+   "x": 560,
+   "y": 515,
+   "width": 335,
+   "height": 22.5,
+   "text": "threadQueues: Map<key, Promise>",
+   "originalText": "threadQueues: Map<key, Promise>",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e40af",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "l1",
+   "x": 560,
+   "y": 550,
+   "width": 288,
+   "height": 15,
+   "text": "T024B:C07ENG:1732.0001 · channel thread",
+   "originalText": "T024B:C07ENG:1732.0001 · channel thread",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "l1a",
+   "x": 560,
+   "y": 568,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l1a_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l1a_t",
+   "x": 572,
+   "y": 581.25,
+   "width": 126,
+   "height": 17.5,
+   "text": "msg 1 · running",
+   "originalText": "msg 1 · running",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#065f46",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l1a"
+  },
+  {
+   "type": "rectangle",
+   "id": "l1b",
+   "x": 740,
+   "y": 568,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#94a3b8",
+   "backgroundColor": "#f8fafc",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l1b_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l1b_t",
+   "x": 760.5,
+   "y": 581.25,
+   "width": 109,
+   "height": 17.5,
+   "text": "msg 2 · waits",
+   "originalText": "msg 2 · waits",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l1b"
+  },
+  {
+   "type": "rectangle",
+   "id": "l1c",
+   "x": 920,
+   "y": 568,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#94a3b8",
+   "backgroundColor": "#f8fafc",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l1c_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l1c_t",
+   "x": 940.5,
+   "y": 581.25,
+   "width": 109,
+   "height": 17.5,
+   "text": "msg 3 · waits",
+   "originalText": "msg 3 · waits",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l1c"
+  },
+  {
+   "type": "arrow",
+   "id": "l1ab",
+   "x": 712,
+   "y": 590,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#64748b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "type": "arrow",
+   "id": "l1bc",
+   "x": 892,
+   "y": 590,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#64748b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "type": "text",
+   "id": "l2",
+   "x": 560,
+   "y": 632,
+   "width": 202,
+   "height": 15,
+   "text": "T024B:D04DM:1732.0450 · DM",
+   "originalText": "T024B:D04DM:1732.0450 · DM",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "l2a",
+   "x": 560,
+   "y": 650,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l2a_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l2a_t",
+   "x": 572,
+   "y": 663.25,
+   "width": 126,
+   "height": 17.5,
+   "text": "msg 1 · running",
+   "originalText": "msg 1 · running",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#065f46",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l2a"
+  },
+  {
+   "type": "text",
+   "id": "l3",
+   "x": 560,
+   "y": 714,
+   "width": 288,
+   "height": 15,
+   "text": "T024B:C09OPS:1733.0100 · another thread",
+   "originalText": "T024B:C09OPS:1733.0100 · another thread",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "l3a",
+   "x": 560,
+   "y": 732,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l3a_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l3a_t",
+   "x": 572,
+   "y": 745.25,
+   "width": 126,
+   "height": 17.5,
+   "text": "msg 1 · running",
+   "originalText": "msg 1 · running",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#065f46",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l3a"
+  },
+  {
+   "type": "rectangle",
+   "id": "l3b",
+   "x": 740,
+   "y": 732,
+   "width": 150,
+   "height": 44,
+   "strokeColor": "#94a3b8",
+   "backgroundColor": "#f8fafc",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "l3b_t"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "l3b_t",
+   "x": 760.5,
+   "y": 745.25,
+   "width": 109,
+   "height": 17.5,
+   "text": "msg 2 · waits",
+   "originalText": "msg 2 · waits",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "l3b"
+  },
+  {
+   "type": "arrow",
+   "id": "l3ab",
+   "x": 712,
+   "y": 754,
+   "width": 26,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     26,
+     0
+    ]
+   ],
+   "strokeColor": "#64748b",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null
+  },
+  {
+   "type": "text",
+   "id": "q_ann",
+   "x": 930,
+   "y": 655,
+   "width": 210,
+   "height": 35,
+   "text": "serial inside a thread,\nparallel across threads",
+   "originalText": "serial inside a thread,\nparallel across threads",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#1e40af",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "q_ann2",
+   "x": 930,
+   "y": 702,
+   "width": 200,
+   "height": 60,
+   "text": "previous.catch(() => {})\n        .then(task)\na failed turn never blocks\nthe next message",
+   "originalText": "previous.catch(() => {})\n        .then(task)\na failed turn never blocks\nthe next message",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "q_ann3",
+   "x": 560,
+   "y": 804,
+   "width": 360,
+   "height": 15,
+   "text": "a key's entry is removed once its last task settles",
+   "originalText": "a key's entry is removed once its last task settles",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_h",
+   "x": 560,
+   "y": 885,
+   "width": 281,
+   "height": 22.5,
+   "text": "One turn = one queued task",
+   "originalText": "One turn = one queued task",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "line",
+   "id": "tl_line",
+   "x": 580,
+   "y": 930,
+   "width": 0,
+   "height": 390,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     390
+    ]
+   ],
+   "strokeColor": "#1e40af",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d1",
+   "x": 573,
+   "y": 933,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#1e40af",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d2",
+   "x": 573,
+   "y": 1008,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#1e40af",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d3",
+   "x": 573,
+   "y": 1083,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#1e40af",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d4",
+   "x": 573,
+   "y": 1158,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#047857",
+   "backgroundColor": "#047857",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d5",
+   "x": 573,
+   "y": 1233,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#1e40af",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "tl_d6",
+   "x": 573,
+   "y": 1308,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#6d28d9",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_1",
+   "x": 605,
+   "y": 928,
+   "width": 495,
+   "height": 18.75,
+   "text": "getThread(key) ?? new → lastActive = now → saveThread()",
+   "originalText": "getThread(key) ?? new → lastActive = now → saveThread()",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_1d",
+   "x": 605,
+   "y": 949,
+   "width": 547,
+   "height": 15.0,
+   "text": "the first message creates the thread entry; activity keeps it past the sweep",
+   "originalText": "the first message creates the thread entry; activity keeps it past the sweep",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_2",
+   "x": 605,
+   "y": 1003,
+   "width": 252,
+   "height": 18.75,
+   "text": "chat.postMessage(\"Working…\")",
+   "originalText": "chat.postMessage(\"Working…\")",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_2d",
+   "x": 605,
+   "y": 1024,
+   "width": 202,
+   "height": 15,
+   "text": "status message in the thread",
+   "originalText": "status message in the thread",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_3",
+   "x": 605,
+   "y": 1078,
+   "width": 279,
+   "height": 18.75,
+   "text": "chat.update(\"Working… <tool>\")",
+   "originalText": "chat.update(\"Working… <tool>\")",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_3d",
+   "x": 605,
+   "y": 1099,
+   "width": 266,
+   "height": 15,
+   "text": "via onProgress, at most once per 3 s",
+   "originalText": "via onProgress, at most once per 3 s",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_4",
+   "x": 605,
+   "y": 1153,
+   "width": 432,
+   "height": 18.75,
+   "text": "await runTurn({ key, thread, text, onProgress })",
+   "originalText": "await runTurn({ key, thread, text, onProgress })",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_4d",
+   "x": 605,
+   "y": 1174,
+   "width": 497,
+   "height": 15.0,
+   "text": "holds this thread's queue until Claude is done, then lastActive = now",
+   "originalText": "holds this thread's queue until Claude is done, then lastActive = now",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_5",
+   "x": 605,
+   "y": 1228,
+   "width": 171,
+   "height": 18.75,
+   "text": "chat.delete(status)",
+   "originalText": "chat.delete(status)",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_5d",
+   "x": 605,
+   "y": 1249,
+   "width": 180,
+   "height": 15,
+   "text": "the status message goes away",
+   "originalText": "the status message goes away",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_6",
+   "x": 605,
+   "y": 1303,
+   "width": 207,
+   "height": 18.75,
+   "text": "chat.postMessage(reply)",
+   "originalText": "chat.postMessage(reply)",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6d28d9",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tl_6d",
+   "x": 605,
+   "y": 1324,
+   "width": 446,
+   "height": 15,
+   "text": "markdown block ≤ 12k chars · on error: \"Something went wrong…\"",
+   "originalText": "markdown block ≤ 12k chars · on error: \"Something went wrong…\"",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_reply",
+   "x": 571,
+   "y": 1315,
+   "width": 109,
+   "height": 665,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -81,
+     0
+    ],
+    [
+     -81,
+     -665
+    ],
+    [
+     -109,
+     -665
+    ]
+   ],
+   "strokeColor": "#6d28d9",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": null,
+   "endBinding": {
+    "elementId": "mock",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_reply_l",
+   "x": 498,
+   "y": 1290,
+   "width": 40,
+   "height": 15,
+   "text": "reply",
+   "originalText": "reply",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6d28d9",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_turn",
+   "x": 1045,
+   "y": 1162,
+   "width": 253,
+   "height": 907,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     195,
+     0
+    ],
+    [
+     195,
+     -907
+    ],
+    [
+     253,
+     -907
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": null,
+   "endBinding": {
+    "elementId": "runturn",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "hdrC",
+   "x": 1300,
+   "y": 150,
+   "width": 356,
+   "height": 28,
+   "text": "3 · AGENT SDK  src/agent.ts",
+   "originalText": "3 · AGENT SDK  src/agent.ts",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "subC",
+   "x": 1300,
+   "y": 182,
+   "width": 390,
+   "height": 16,
+   "text": "one query() per Slack message, resumed per thread",
+   "originalText": "one query() per Slack message, resumed per thread",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "runturn",
+   "x": 1300,
+   "y": 215,
+   "width": 300,
+   "height": 80,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#dbeafe",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "runturn_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_turn"
+    },
+    {
+     "type": "arrow",
+     "id": "a_rt_q"
+    },
+    {
+     "type": "arrow",
+     "id": "a_rt_loop"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "runturn_t",
+   "x": 1380,
+   "y": 243.75,
+   "width": 140,
+   "height": 22.5,
+   "text": "runTurn(turn)",
+   "originalText": "runTurn(turn)",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "runturn"
+  },
+  {
+   "type": "arrow",
+   "id": "a_rt_q",
+   "x": 1602,
+   "y": 255,
+   "width": 36,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     36,
+     0
+    ]
+   ],
+   "strokeColor": "#1e40af",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "runturn",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "q_box",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "q_box",
+   "x": 1640,
+   "y": 200,
+   "width": 480,
+   "height": 250,
+   "strokeColor": "#1e293b",
+   "backgroundColor": "#1e293b",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_rt_q"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "q_code",
+   "x": 1660,
+   "y": 217,
+   "width": 452,
+   "height": 211.25,
+   "text": "query({\n  prompt: turn.text,\n  options: {\n    model: \"claude-sonnet-5\", effort: \"high\",\n    resume: thread.sessionId,  // same convo\n    cwd: \"~/.phrax/threads/<id>/workspace\",\n    systemPrompt: claude_code + instructions.md,\n    tools: [Bash, Read, Edit, Write, Glob, …],\n    mcpServers: { phrax }, canUseTool, settingSources: [],\n    hooks: { PostToolUse: Bash → snapshot node_modules },\n    sandbox: { enabled: true, … },\n    env: { CLAUDE_CONFIG_DIR, XDG_CACHE_HOME, … },\n}})",
+   "originalText": "query({\n  prompt: turn.text,\n  options: {\n    model: \"claude-sonnet-5\", effort: \"high\",\n    resume: thread.sessionId,  // same convo\n    cwd: \"~/.phrax/threads/<id>/workspace\",\n    systemPrompt: claude_code + instructions.md,\n    tools: [Bash, Read, Edit, Write, Glob, …],\n    mcpServers: { phrax }, canUseTool, settingSources: [],\n    hooks: { PostToolUse: Bash → snapshot node_modules },\n    sandbox: { enabled: true, … },\n    env: { CLAUDE_CONFIG_DIR, XDG_CACHE_HOME, … },\n}})",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e2e8f0",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_rt_loop",
+   "x": 1450,
+   "y": 297,
+   "width": 0,
+   "height": 271,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     271
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "runturn",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "loop",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_rt_loop_l",
+   "x": 1460,
+   "y": 380,
+   "width": 144,
+   "height": 30,
+   "text": "prompt = the\nSlack message text",
+   "originalText": "prompt = the\nSlack message text",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "sandbox",
+   "x": 1290,
+   "y": 490,
+   "width": 840,
+   "height": 560,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "sb_t",
+   "x": 1770,
+   "y": 502,
+   "width": 336,
+   "height": 20,
+   "text": "Claude Code subprocess · OS sandbox",
+   "originalText": "Claude Code subprocess · OS sandbox",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#dc2626",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sb_s",
+   "x": 1700,
+   "y": 526,
+   "width": 410,
+   "height": 15,
+   "text": "failIfUnavailable: true · allowUnsandboxedCommands: false",
+   "originalText": "failIfUnavailable: true · allowUnsandboxedCommands: false",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "loop",
+   "x": 1330,
+   "y": 570,
+   "width": 280,
+   "height": 90,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "loop_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_rt_loop"
+    },
+    {
+     "type": "arrow",
+     "id": "a_use"
+    },
+    {
+     "type": "arrow",
+     "id": "a_res"
+    },
+    {
+     "type": "arrow",
+     "id": "a_api"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "loop_t",
+   "x": 1410.5,
+   "y": 592.5,
+   "width": 119,
+   "height": 45,
+   "text": "Claude Code\nagent loop",
+   "originalText": "Claude Code\nagent loop",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "loop"
+  },
+  {
+   "type": "arrow",
+   "id": "a_use",
+   "x": 1612,
+   "y": 598,
+   "width": 106,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     106,
+     0
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "loop",
+    "focus": -0.4,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "tools",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_use_l",
+   "x": 1630,
+   "y": 578,
+   "width": 58,
+   "height": 15,
+   "text": "tool_use",
+   "originalText": "tool_use",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_res",
+   "x": 1718,
+   "y": 640,
+   "width": 106,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     -106,
+     0
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "tools",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "loop",
+    "focus": 0.4,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_res_l",
+   "x": 1624,
+   "y": 646,
+   "width": 79,
+   "height": 15,
+   "text": "tool_result",
+   "originalText": "tool_result",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "tools",
+   "x": 1720,
+   "y": 570,
+   "width": 390,
+   "height": 230,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_use"
+    },
+    {
+     "type": "arrow",
+     "id": "a_res"
+    },
+    {
+     "type": "arrow",
+     "id": "a_host"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "tools_h",
+   "x": 1740,
+   "y": 584,
+   "width": 198,
+   "height": 18.75,
+   "text": "Tools in the workspace",
+   "originalText": "Tools in the workspace",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tools_b",
+   "x": 1740,
+   "y": 610,
+   "width": 300,
+   "height": 65,
+   "text": "├ Bash          sandboxed, auto-allowed\n├ Read · Glob · Grep\n├ Edit · Write  acceptEdits\n└ TodoWrite",
+   "originalText": "├ Bash          sandboxed, auto-allowed\n├ Read · Glob · Grep\n├ Edit · Write  acceptEdits\n└ TodoWrite",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tools_m",
+   "x": 1740,
+   "y": 688,
+   "width": 279,
+   "height": 18.75,
+   "text": "MCP server \"phrax\" (in-process)",
+   "originalText": "MCP server \"phrax\" (in-process)",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tools_m2",
+   "x": 1740,
+   "y": 712,
+   "width": 250,
+   "height": 16.25,
+   "text": "└ prepare_repository  → host",
+   "originalText": "└ prepare_repository  → host",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tools_d",
+   "x": 1740,
+   "y": 744,
+   "width": 257,
+   "height": 16.25,
+   "text": "anything else → canUseTool → deny",
+   "originalText": "anything else → canUseTool → deny",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#b45309",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tools_s",
+   "x": 1740,
+   "y": 766,
+   "width": 331,
+   "height": 15,
+   "text": "settingSources: [] → no repo hooks/CLAUDE.md",
+   "originalText": "settingSources: [] → no repo hooks/CLAUDE.md",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_api",
+   "x": 1470,
+   "y": 662,
+   "width": 748,
+   "height": 203,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     203
+    ],
+    [
+     748,
+     203
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": "arrow",
+   "startBinding": {
+    "elementId": "loop",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "api",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_api_l",
+   "x": 1490,
+   "y": 840,
+   "width": 367,
+   "height": 16.25,
+   "text": "LLM call every step: messages → text | tool_use",
+   "originalText": "LLM call every step: messages → text | tool_use",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#047857",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sb_rules_h",
+   "x": 1320,
+   "y": 930,
+   "width": 234,
+   "height": 17.5,
+   "text": "What the sandbox enforces",
+   "originalText": "What the sandbox enforces",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#dc2626",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sb_rules",
+   "x": 1320,
+   "y": 954,
+   "width": 684,
+   "height": 75.0,
+   "text": "network  → npm, PyPI, Go, crates, RubyGems, Maven, github.com (+ PHRAX_ALLOWED_DOMAINS)\nwrite    → own workspace + tmp, shared ~/.phrax/cache\nread     → ~/.phrax/threads/ denied except own workspace + tmp · mirrors/, snapshots/ read-only\ndenyRead → app root (.env), state.json, ~/.ssh, ~/.aws, ~/.config, ~/.claude, ~/.npmrc\nenv      → replaced: no SLACK_* or GITHUB_TOKEN; ANTHROPIC_API_KEY hidden from Bash",
+   "originalText": "network  → npm, PyPI, Go, crates, RubyGems, Maven, github.com (+ PHRAX_ALLOWED_DOMAINS)\nwrite    → own workspace + tmp, shared ~/.phrax/cache\nread     → ~/.phrax/threads/ denied except own workspace + tmp · mirrors/, snapshots/ read-only\ndenyRead → app root (.env), state.json, ~/.ssh, ~/.aws, ~/.config, ~/.claude, ~/.npmrc\nenv      → replaced: no SLACK_* or GITHUB_TOKEN; ANTHROPIC_API_KEY hidden from Bash",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_h",
+   "x": 1300,
+   "y": 1085,
+   "width": 346,
+   "height": 20,
+   "text": "for await (const message of query())",
+   "originalText": "for await (const message of query())",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "line",
+   "id": "st_line",
+   "x": 1320,
+   "y": 1140,
+   "width": 800,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     800,
+     0
+    ]
+   ],
+   "strokeColor": "#047857",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "st_d1",
+   "x": 1333,
+   "y": 1133,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#475569",
+   "backgroundColor": "#475569",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_save"
+    }
+   ]
+  },
+  {
+   "type": "ellipse",
+   "id": "st_d2",
+   "x": 1543,
+   "y": 1133,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#047857",
+   "backgroundColor": "#047857",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "st_d3",
+   "x": 1753,
+   "y": 1133,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#6d28d9",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "st_d4",
+   "x": 1963,
+   "y": 1133,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "#dc2626",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_1",
+   "x": 1354,
+   "y": 1154,
+   "width": 118,
+   "height": 17.5,
+   "text": "system · init",
+   "originalText": "system · init",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_1d",
+   "x": 1354,
+   "y": 1175,
+   "width": 180,
+   "height": 30,
+   "text": "session_id →\nthread.sessionId, saveThread",
+   "originalText": "session_id →\nthread.sessionId, saveThread",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_2",
+   "x": 1564,
+   "y": 1154,
+   "width": 168,
+   "height": 17.5,
+   "text": "assistant · tool_use",
+   "originalText": "assistant · tool_use",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_2d",
+   "x": 1564,
+   "y": 1175,
+   "width": 180,
+   "height": 30,
+   "text": "onProgress(\"Run tests\")\n→ step 3, chat.update",
+   "originalText": "onProgress(\"Run tests\")\n→ step 3, chat.update",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_3",
+   "x": 1774,
+   "y": 1154,
+   "width": 143,
+   "height": 17.5,
+   "text": "result · success",
+   "originalText": "result · success",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_3d",
+   "x": 1774,
+   "y": 1175,
+   "width": 180,
+   "height": 30,
+   "text": "reply = message.result\n→ steps 5–6",
+   "originalText": "reply = message.result\n→ steps 5–6",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_4",
+   "x": 1984,
+   "y": 1154,
+   "width": 143,
+   "height": 17.5,
+   "text": "result · error_*",
+   "originalText": "result · error_*",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "st_4d",
+   "x": 1984,
+   "y": 1175,
+   "width": 180,
+   "height": 30,
+   "text": "\"I stopped before finishing…\nReply to continue.\"",
+   "originalText": "\"I stopped before finishing…\nReply to continue.\"",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdrD",
+   "x": 2200,
+   "y": 150,
+   "width": 251,
+   "height": 28,
+   "text": "4 · HOST + EXTERNAL",
+   "originalText": "4 · HOST + EXTERNAL",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "subD",
+   "x": 2200,
+   "y": 182,
+   "width": 398,
+   "height": 16,
+   "text": "src/github.ts: the only code that sees GITHUB_TOKEN",
+   "originalText": "src/github.ts: the only code that sees GITHUB_TOKEN",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "gh",
+   "x": 2260,
+   "y": 215,
+   "width": 320,
+   "height": 80,
+   "strokeColor": "#0f172a",
+   "backgroundColor": "#f1f5f9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "gh_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_gh"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "gh_t",
+   "x": 2387.5,
+   "y": 243.75,
+   "width": 65,
+   "height": 22.5,
+   "text": "GitHub",
+   "originalText": "GitHub",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "gh"
+  },
+  {
+   "type": "arrow",
+   "id": "a_gh",
+   "x": 2420,
+   "y": 568,
+   "width": 0,
+   "height": 271,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     -271
+    ]
+   ],
+   "strokeColor": "#9f1239",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "handler",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "gh",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_gh_l",
+   "x": 2432,
+   "y": 395,
+   "width": 151,
+   "height": 45.0,
+   "text": "api.github.com (REST)\ngit fetch over https\nAuthorization header",
+   "originalText": "api.github.com (REST)\ngit fetch over https\nAuthorization header",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_host",
+   "x": 2112,
+   "y": 720,
+   "width": 86,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     86,
+     0
+    ]
+   ],
+   "strokeColor": "#9f1239",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "tools",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "handler",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_host_l",
+   "x": 2142,
+   "y": 686,
+   "width": 40,
+   "height": 27.5,
+   "text": "runs\non host",
+   "originalText": "runs\non host",
+   "fontSize": 11,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "handler",
+   "x": 2200,
+   "y": 570,
+   "width": 440,
+   "height": 220,
+   "strokeColor": "#9f1239",
+   "backgroundColor": "#ffe4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_host"
+    },
+    {
+     "type": "arrow",
+     "id": "a_gh"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "h_t",
+   "x": 2220,
+   "y": 584,
+   "width": 297,
+   "height": 18.75,
+   "text": "prepare_repository (runs on host)",
+   "originalText": "prepare_repository (runs on host)",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "h_b",
+   "x": 2220,
+   "y": 610,
+   "width": 374,
+   "height": 130.0,
+   "text": "1  resolveRepository(name | owner/repo)\n2  GET /repos/{owner}/{repo} → default_branch\n3  lock mirror · git fetch --depth 1 <branch>\n      → mirrors/<owner>/<repo>.git   (see 6)\n4  git init staging/<dir> · alternates → mirror\n5  restore node_modules if lockfile hash matches\n6  rename staging/<dir> → workspace/<dir>\n7  thread.repositories[repo] → saveThread",
+   "originalText": "1  resolveRepository(name | owner/repo)\n2  GET /repos/{owner}/{repo} → default_branch\n3  lock mirror · git fetch --depth 1 <branch>\n      → mirrors/<owner>/<repo>.git   (see 6)\n4  git init staging/<dir> · alternates → mirror\n5  restore node_modules if lockfile hash matches\n6  rename staging/<dir> → workspace/<dir>\n7  thread.repositories[repo] → saveThread",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "h_n",
+   "x": 2220,
+   "y": 752,
+   "width": 353,
+   "height": 30.0,
+   "text": "token sent as a one-off http.extraheader;\nonly the host writes mirrors; no push credentials",
+   "originalText": "token sent as a one-off http.extraheader;\nonly the host writes mirrors; no push credentials",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "api",
+   "x": 2220,
+   "y": 820,
+   "width": 400,
+   "height": 90,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "api_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_api"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "api_t",
+   "x": 2301,
+   "y": 853.75,
+   "width": 238,
+   "height": 22.5,
+   "text": "Anthropic API · Claude",
+   "originalText": "Anthropic API · Claude",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "api"
+  },
+  {
+   "type": "text",
+   "id": "api_d",
+   "x": 2220,
+   "y": 920,
+   "width": 382,
+   "height": 30,
+   "text": "model: ANTHROPIC_MODEL (default claude-sonnet-5)\neffort: high · maxTurns: 200 · maxBudgetUsd?",
+   "originalText": "model: ANTHROPIC_MODEL (default claude-sonnet-5)\neffort: high · maxTurns: 200 · maxBudgetUsd?",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdr5",
+   "x": 1370,
+   "y": 1268,
+   "width": 409,
+   "height": 28,
+   "text": "5 · STATE ON DISK  src/store.ts",
+   "originalText": "5 · STATE ON DISK  src/store.ts",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "arrow",
+   "id": "a_save",
+   "x": 1340,
+   "y": 1149,
+   "width": 0,
+   "height": 189,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     189
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "st_d1",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "state_box",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "rectangle",
+   "id": "state_box",
+   "x": 1300,
+   "y": 1340,
+   "width": 520,
+   "height": 275,
+   "strokeColor": "#1e293b",
+   "backgroundColor": "#1e293b",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "arrow",
+     "id": "a_save"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "state_c",
+   "x": 1320,
+   "y": 1355,
+   "width": 437,
+   "height": 16.25,
+   "text": "// ~/.phrax/state.json · written via tmp + rename",
+   "originalText": "// ~/.phrax/state.json · written via tmp + rename",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#94a3b8",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "state_t",
+   "x": 1320,
+   "y": 1378,
+   "width": 382,
+   "height": 211.25,
+   "text": "{\n  \"T024B:C07ENG:1732.0001\": {\n    \"channel\": \"C07ENG\",\n    \"threadTs\": \"1732.0001\",\n    \"sessionId\": \"5f1c…\",          // → resume\n    \"lastActive\": 1764072000000,   // → sweep (7)\n    \"repositories\": {\n      \"acme/api\": { \"directory\": \"backend\",\n                    \"baseBranch\": \"main\",\n                    \"packages\": [\".\"] }\n    }\n  }\n}",
+   "originalText": "{\n  \"T024B:C07ENG:1732.0001\": {\n    \"channel\": \"C07ENG\",\n    \"threadTs\": \"1732.0001\",\n    \"sessionId\": \"5f1c…\",          // → resume\n    \"lastActive\": 1764072000000,   // → sweep (7)\n    \"repositories\": {\n      \"acme/api\": { \"directory\": \"backend\",\n                    \"baseBranch\": \"main\",\n                    \"packages\": [\".\"] }\n    }\n  }\n}",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e2e8f0",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tree_h",
+   "x": 1880,
+   "y": 1345,
+   "width": 441,
+   "height": 18.75,
+   "text": "~/.phrax/  (PHRAX_DATA_DIR, outside the app root)",
+   "originalText": "~/.phrax/  (PHRAX_DATA_DIR, outside the app root)",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tree_b",
+   "x": 1880,
+   "y": 1374,
+   "width": 622,
+   "height": 157.5,
+   "text": "├── state.json        thread key → session, lastActive, repos\n├── cache/            npm, pnpm, yarn, pip, uv, go · shared by all threads\n├── mirrors/<owner>/<repo>.git        shallow bare, one per repo\n├── snapshots/<sha256>/node_modules   one per lockfile hash\n└── threads/<sha256(key)[:24]>/\n    ├── workspace/    agent cwd, checkouts live here\n    ├── staging/      host-only checkout target\n    ├── tmp/          TMPDIR\n    └── claude/       CLAUDE_CONFIG_DIR: session transcripts",
+   "originalText": "├── state.json        thread key → session, lastActive, repos\n├── cache/            npm, pnpm, yarn, pip, uv, go · shared by all threads\n├── mirrors/<owner>/<repo>.git        shallow bare, one per repo\n├── snapshots/<sha256>/node_modules   one per lockfile hash\n└── threads/<sha256(key)[:24]>/\n    ├── workspace/    agent cwd, checkouts live here\n    ├── staging/      host-only checkout target\n    ├── tmp/          TMPDIR\n    └── claude/       CLAUDE_CONFIG_DIR: session transcripts",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "tree_n",
+   "x": 1880,
+   "y": 1550,
+   "width": 410,
+   "height": 30,
+   "text": "Restart-safe: loadThreads() reads state.json at boot,\nso follow-ups resume the same Claude session.",
+   "originalText": "Restart-safe: loadThreads() reads state.json at boot,\nso follow-ups resume the same Claude session.",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "fu_h",
+   "x": 40,
+   "y": 1395,
+   "width": 310,
+   "height": 22.5,
+   "text": "A follow-up in the same thread",
+   "originalText": "A follow-up in the same thread",
+   "fontSize": 18,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "fu_t",
+   "x": 40,
+   "y": 1428,
+   "width": 1100,
+   "height": 35,
+   "text": "message event (no @mention) → getThread(key) hit → waits behind the running turn in threadQueues[key]\n→ query({ resume: sessionId }) → Claude sees the whole earlier conversation and the same ./backend clone",
+   "originalText": "message event (no @mention) → getThread(key) hit → waits behind the running turn in threadQueues[key]\n→ query({ resume: sessionId }) → Claude sees the whole earlier conversation and the same ./backend clone",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg1",
+   "x": 40,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#6d28d9",
+   "backgroundColor": "#ede9fe",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg1t",
+   "x": 66,
+   "y": 2211,
+   "width": 60,
+   "height": 16.25,
+   "text": "Slack",
+   "originalText": "Slack",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg2",
+   "x": 160,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#dbeafe",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg2t",
+   "x": 186,
+   "y": 2211,
+   "width": 140,
+   "height": 16.25,
+   "text": "Phrax process",
+   "originalText": "Phrax process",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg3",
+   "x": 340,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg3t",
+   "x": 366,
+   "y": 2211,
+   "width": 110,
+   "height": 16.25,
+   "text": "Claude / LLM",
+   "originalText": "Claude / LLM",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg4",
+   "x": 500,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "transparent",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "strokeStyle": "dashed",
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg4t",
+   "x": 526,
+   "y": 2211,
+   "width": 130,
+   "height": 16.25,
+   "text": "sandbox boundary",
+   "originalText": "sandbox boundary",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg5",
+   "x": 690,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#9f1239",
+   "backgroundColor": "#ffe4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg5t",
+   "x": 716,
+   "y": 2211,
+   "width": 160,
+   "height": 16.25,
+   "text": "host-only, holds secrets",
+   "originalText": "host-only, holds secrets",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "lg6",
+   "x": 920,
+   "y": 2210,
+   "width": 18,
+   "height": 18,
+   "strokeColor": "#1e293b",
+   "backgroundColor": "#1e293b",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "lg6t",
+   "x": 946,
+   "y": 2211,
+   "width": 180,
+   "height": 16.25,
+   "text": "real code / data shapes",
+   "originalText": "real code / data shapes",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#334155",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdr6",
+   "x": 40,
+   "y": 1660,
+   "width": 858,
+   "height": 27.5,
+   "text": "6 · SHARED ACROSS THREADS  src/workspace.ts · src/dependencies.ts",
+   "originalText": "6 · SHARED ACROSS THREADS  src/workspace.ts · src/dependencies.ts",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sub6",
+   "x": 40,
+   "y": 1692,
+   "width": 632,
+   "height": 16.25,
+   "text": "clone history and installs are paid once per repo / lockfile, not once per thread",
+   "originalText": "clone history and installs are paid once per repo / lockfile, not once per thread",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "mirror",
+   "x": 40,
+   "y": 1770,
+   "width": 330,
+   "height": 90,
+   "strokeColor": "#9f1239",
+   "backgroundColor": "#ffe4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "mirror_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co0"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co1"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co2"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "mirror_t",
+   "x": 83.5,
+   "y": 1796.25,
+   "width": 243,
+   "height": 37.5,
+   "text": "mirrors/acme/api.git\nshallow bare · one per repo",
+   "originalText": "mirrors/acme/api.git\nshallow bare · one per repo",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "mirror"
+  },
+  {
+   "type": "text",
+   "id": "mirror_n",
+   "x": 40,
+   "y": 1872,
+   "width": 245,
+   "height": 60.0,
+   "text": "host-only writer · per-mirror lock\ngit fetch --depth 1 per branch\ngc.pruneExpire never: borrowed\nobjects are never pruned",
+   "originalText": "host-only writer · per-mirror lock\ngit fetch --depth 1 per branch\ngc.pruneExpire never: borrowed\nobjects are never pruned",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "co0",
+   "x": 520,
+   "y": 1740,
+   "width": 320,
+   "height": 44,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "co0_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co0"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "co0_t",
+   "x": 567.0,
+   "y": 1753.875,
+   "width": 226,
+   "height": 16.25,
+   "text": "threads/a1…/workspace/backend",
+   "originalText": "threads/a1…/workspace/backend",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "co0"
+  },
+  {
+   "type": "rectangle",
+   "id": "co1",
+   "x": 520,
+   "y": 1800,
+   "width": 320,
+   "height": 44,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "co1_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co1"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "co1_t",
+   "x": 567.0,
+   "y": 1813.875,
+   "width": 226,
+   "height": 16.25,
+   "text": "threads/b2…/workspace/backend",
+   "originalText": "threads/b2…/workspace/backend",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "co1"
+  },
+  {
+   "type": "rectangle",
+   "id": "co2",
+   "x": 520,
+   "y": 1860,
+   "width": 320,
+   "height": 44,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "co2_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_co2"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "co2_t",
+   "x": 567.0,
+   "y": 1873.875,
+   "width": 226,
+   "height": 16.25,
+   "text": "threads/c3…/workspace/backend",
+   "originalText": "threads/c3…/workspace/backend",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "co2"
+  },
+  {
+   "type": "arrow",
+   "id": "a_co0",
+   "x": 372,
+   "y": 1800,
+   "width": 146,
+   "height": 38,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     -38
+    ]
+   ],
+   "strokeColor": "#9f1239",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "mirror",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "co0",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a_co1",
+   "x": 372,
+   "y": 1815,
+   "width": 146,
+   "height": 7,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     7
+    ]
+   ],
+   "strokeColor": "#9f1239",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "mirror",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "co1",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a_co2",
+   "x": 372,
+   "y": 1830,
+   "width": 146,
+   "height": 52,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     146,
+     52
+    ]
+   ],
+   "strokeColor": "#9f1239",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "mirror",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "co2",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_co_l",
+   "x": 395,
+   "y": 1915,
+   "width": 230,
+   "height": 30.0,
+   "text": "objects borrowed via alternates,\nnot copied",
+   "originalText": "objects borrowed via alternates,\nnot copied",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#9f1239",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "alt_box",
+   "x": 880,
+   "y": 1740,
+   "width": 660,
+   "height": 165,
+   "strokeColor": "#1e293b",
+   "backgroundColor": "#1e293b",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   }
+  },
+  {
+   "type": "text",
+   "id": "alt_c",
+   "x": 900,
+   "y": 1755,
+   "width": 304,
+   "height": 16.25,
+   "text": "// backend/.git/objects/info/alternates",
+   "originalText": "// backend/.git/objects/info/alternates",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#94a3b8",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "alt_t",
+   "x": 900,
+   "y": 1777,
+   "width": 289,
+   "height": 16.25,
+   "text": "~/.phrax/mirrors/acme/api.git/objects",
+   "originalText": "~/.phrax/mirrors/acme/api.git/objects",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#e2e8f0",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "alt_c2",
+   "x": 900,
+   "y": 1810,
+   "width": 390,
+   "height": 16.25,
+   "text": "// backend/.git/shallow   ← copied from the mirror",
+   "originalText": "// backend/.git/shallow   ← copied from the mirror",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#94a3b8",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "alt_c3",
+   "x": 900,
+   "y": 1832,
+   "width": 429,
+   "height": 16.25,
+   "text": "// origin = https://github.com/acme/api.git  (no token)",
+   "originalText": "// origin = https://github.com/acme/api.git  (no token)",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#94a3b8",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "alt_t2",
+   "x": 900,
+   "y": 1865,
+   "width": 515,
+   "height": 16.25,
+   "text": ".git ≈ 64 KB per thread · checkout ≈ 0.6 s when the mirror is warm",
+   "originalText": ".git ≈ 64 KB per thread · checkout ≈ 0.6 s when the mirror is warm",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#6ee7b7",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "snap_h",
+   "x": 40,
+   "y": 1960,
+   "width": 720,
+   "height": 20.0,
+   "text": "node_modules: install once per lockfile hash, copy-on-write everywhere else",
+   "originalText": "node_modules: install once per lockfile hash, copy-on-write everywhere else",
+   "fontSize": 16,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "rectangle",
+   "id": "s1",
+   "x": 40,
+   "y": 2000,
+   "width": 220,
+   "height": 70,
+   "strokeColor": "#047857",
+   "backgroundColor": "#d1fae5",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "s1_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s12"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "s1_t",
+   "x": 74.5,
+   "y": 2017.5,
+   "width": 151,
+   "height": 35.0,
+   "text": "thread A (sandbox)\nnpm ci",
+   "originalText": "thread A (sandbox)\nnpm ci",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "s1"
+  },
+  {
+   "type": "rectangle",
+   "id": "s2",
+   "x": 310,
+   "y": 2000,
+   "width": 230,
+   "height": 70,
+   "strokeColor": "#9f1239",
+   "backgroundColor": "#ffe4e6",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "s2_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s12"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s23"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "s2_t",
+   "x": 353.5,
+   "y": 2017.5,
+   "width": 143,
+   "height": 35.0,
+   "text": "PostToolUse(Bash)\nhook on host",
+   "originalText": "PostToolUse(Bash)\nhook on host",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "s2"
+  },
+  {
+   "type": "diamond",
+   "id": "s3",
+   "x": 590,
+   "y": 1985,
+   "width": 200,
+   "height": 100,
+   "strokeColor": "#b45309",
+   "backgroundColor": "#fef3c7",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "s3_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s23"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s34"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "s3_t",
+   "x": 652.0,
+   "y": 2017.5,
+   "width": 76,
+   "height": 35.0,
+   "text": "install\nfinished?",
+   "originalText": "install\nfinished?",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "s3"
+  },
+  {
+   "type": "rectangle",
+   "id": "s4",
+   "x": 840,
+   "y": 2000,
+   "width": 300,
+   "height": 70,
+   "strokeColor": "#0f172a",
+   "backgroundColor": "#f1f5f9",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "s4_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s34"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s45"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "s4_t",
+   "x": 923.0,
+   "y": 2017.5,
+   "width": 134,
+   "height": 35.0,
+   "text": "snapshots/<key>/\nnode_modules",
+   "originalText": "snapshots/<key>/\nnode_modules",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "s4"
+  },
+  {
+   "type": "rectangle",
+   "id": "s5",
+   "x": 1240,
+   "y": 2000,
+   "width": 300,
+   "height": 70,
+   "strokeColor": "#1e40af",
+   "backgroundColor": "#ffffff",
+   "fillStyle": "solid",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "roundness": {
+    "type": 3
+   },
+   "boundElements": [
+    {
+     "type": "text",
+     "id": "s5_t"
+    },
+    {
+     "type": "arrow",
+     "id": "a_s45"
+    }
+   ]
+  },
+  {
+   "type": "text",
+   "id": "s5_t",
+   "x": 1276.5,
+   "y": 2017.5,
+   "width": 227,
+   "height": 35.0,
+   "text": "thread B · staging/backend/\nnode_modules",
+   "originalText": "thread B · staging/backend/\nnode_modules",
+   "fontSize": 14,
+   "fontFamily": 3,
+   "textAlign": "center",
+   "verticalAlign": "middle",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100,
+   "containerId": "s5"
+  },
+  {
+   "type": "arrow",
+   "id": "a_s12",
+   "x": 262,
+   "y": 2035,
+   "width": 46,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     46,
+     0
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "s1",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "s2",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a_s23",
+   "x": 542,
+   "y": 2035,
+   "width": 46,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     46,
+     0
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "s2",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "s3",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a_s34",
+   "x": 792,
+   "y": 2035,
+   "width": 46,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     46,
+     0
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "s3",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "s4",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "arrow",
+   "id": "a_s45",
+   "x": 1142,
+   "y": 2035,
+   "width": 96,
+   "height": 0,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     96,
+     0
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100,
+   "endArrowhead": "arrow",
+   "startArrowhead": null,
+   "startBinding": {
+    "elementId": "s4",
+    "focus": 0,
+    "gap": 2
+   },
+   "endBinding": {
+    "elementId": "s5",
+    "focus": 0,
+    "gap": 2
+   }
+  },
+  {
+   "type": "text",
+   "id": "a_s45_l",
+   "x": 1150,
+   "y": 1985,
+   "width": 86,
+   "height": 30.0,
+   "text": "cp -c (APFS)\n--reflink",
+   "originalText": "cp -c (APFS)\n--reflink",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "s1_n",
+   "x": 40,
+   "y": 2085,
+   "width": 216,
+   "height": 30.0,
+   "text": "checked after every Bash call;\ncheap when nothing changed",
+   "originalText": "checked after every Bash call;\ncheap when nothing changed",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "s3_n",
+   "x": 560,
+   "y": 2095,
+   "width": 245,
+   "height": 30.0,
+   "text": ".package-lock.json · .modules.yaml\n.yarn-integrity · .yarn-state.yml",
+   "originalText": ".package-lock.json · .modules.yaml\n.yarn-integrity · .yarn-state.yml",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#b45309",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "s4_n",
+   "x": 840,
+   "y": 2085,
+   "width": 266,
+   "height": 30.0,
+   "text": "key = sha256(repo, dir, package.json,\n  lockfile, node -v, platform, arch)",
+   "originalText": "key = sha256(repo, dir, package.json,\n  lockfile, node -v, platform, arch)",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "s5_n",
+   "x": 1240,
+   "y": 2085,
+   "width": 317,
+   "height": 30.0,
+   "text": "restored before the agent sees the checkout;\nprepare_repository says \"don't reinstall\"",
+   "originalText": "restored before the agent sees the checkout;\nprepare_repository says \"don't reinstall\"",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "hdr7",
+   "x": 1640,
+   "y": 1660,
+   "width": 409,
+   "height": 27.5,
+   "text": "7 · DAILY SWEEP  src/cleanup.ts",
+   "originalText": "7 · DAILY SWEEP  src/cleanup.ts",
+   "fontSize": 22,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#475569",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sub7",
+   "x": 1640,
+   "y": 1692,
+   "width": 499,
+   "height": 16.25,
+   "text": "at boot, then 00:00:05 local every day · cutoff = start of today",
+   "originalText": "at boot, then 00:00:05 local every day · cutoff = start of today",
+   "fontSize": 13,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "line",
+   "id": "sw_line",
+   "x": 1660,
+   "y": 1752,
+   "width": 0,
+   "height": 336,
+   "points": [
+    [
+     0,
+     0
+    ],
+    [
+     0,
+     336
+    ]
+   ],
+   "strokeColor": "#475569",
+   "strokeWidth": 2,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "sw_d0",
+   "x": 1653,
+   "y": 1752,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "#dc2626",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_0",
+   "x": 1690,
+   "y": 1749,
+   "width": 432,
+   "height": 18.75,
+   "text": "threads with lastActive < today → deleteThread()",
+   "originalText": "threads with lastActive < today → deleteThread()",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_0d",
+   "x": 1690,
+   "y": 1771,
+   "width": 468,
+   "height": 30.0,
+   "text": "runs in threadQueues[key], so a running turn finishes first;\nremoves workspace, staging, tmp, claude/ transcripts, state entry",
+   "originalText": "runs in threadQueues[key], so a running turn finishes first;\nremoves workspace, staging, tmp, claude/ transcripts, state entry",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "sw_d1",
+   "x": 1653,
+   "y": 1832,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "#dc2626",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_1",
+   "x": 1690,
+   "y": 1829,
+   "width": 423,
+   "height": 18.75,
+   "text": "threads/<id>/ dirs missing from state.json → rm",
+   "originalText": "threads/<id>/ dirs missing from state.json → rm",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_1d",
+   "x": 1690,
+   "y": 1851,
+   "width": 288,
+   "height": 15.0,
+   "text": "leftovers from crashes or older versions",
+   "originalText": "leftovers from crashes or older versions",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "sw_d2",
+   "x": 1653,
+   "y": 1912,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "#dc2626",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_2",
+   "x": 1690,
+   "y": 1909,
+   "width": 360,
+   "height": 18.75,
+   "text": "mirrors no remaining thread borrows → rm",
+   "originalText": "mirrors no remaining thread borrows → rm",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_2d",
+   "x": 1690,
+   "y": 1931,
+   "width": 360,
+   "height": 15.0,
+   "text": "kept while any surviving thread checks out from it",
+   "originalText": "kept while any surviving thread checks out from it",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "sw_d3",
+   "x": 1653,
+   "y": 1992,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#dc2626",
+   "backgroundColor": "#dc2626",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_3",
+   "x": 1690,
+   "y": 1989,
+   "width": 441,
+   "height": 18.75,
+   "text": "snapshots untouched today (incl. .partial-*) → rm",
+   "originalText": "snapshots untouched today (incl. .partial-*) → rm",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_3d",
+   "x": 1690,
+   "y": 2011,
+   "width": 223,
+   "height": 15.0,
+   "text": "restoring a snapshot touches it",
+   "originalText": "restoring a snapshot touches it",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "ellipse",
+   "id": "sw_d4",
+   "x": 1653,
+   "y": 2072,
+   "width": 14,
+   "height": 14,
+   "strokeColor": "#047857",
+   "backgroundColor": "#047857",
+   "fillStyle": "solid",
+   "strokeWidth": 1,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_4",
+   "x": 1690,
+   "y": 2069,
+   "width": 117,
+   "height": 18.75,
+   "text": "cache/ → kept",
+   "originalText": "cache/ → kept",
+   "fontSize": 15,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#0f172a",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  },
+  {
+   "type": "text",
+   "id": "sw_4d",
+   "x": 1690,
+   "y": 2091,
+   "width": 346,
+   "height": 30.0,
+   "text": "a reply in a swept thread starts a fresh session\n(and needs an @mention in channels)",
+   "originalText": "a reply in a swept thread starts a fresh session\n(and needs an @mention in channels)",
+   "fontSize": 12,
+   "fontFamily": 3,
+   "textAlign": "left",
+   "verticalAlign": "top",
+   "strokeColor": "#64748b",
+   "lineHeight": 1.25,
+   "roughness": 0,
+   "opacity": 100
+  }
+ ],
+ "appState": {
+  "viewBackgroundColor": "#ffffff",
+  "gridSize": 20
+ },
+ "files": {}
+}

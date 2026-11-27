@@ -1,6 +1,7 @@
 import { App } from "@slack/bolt";
 
 import { runTurn } from "./agent.ts";
+import { startDailySweep } from "./cleanup.ts";
 import { config } from "./config.ts";
 import { getThread, loadThreads, saveThread, threadKey, type ThreadState } from "./store.ts";
 
@@ -12,7 +13,7 @@ const app = new App({
 const handledEvents = new Set<string>();
 const threadQueues = new Map<string, Promise<void>>();
 
-/** Slack retries slow deliveries; handle each event once. */
+
 function firstDelivery(eventId: string) {
   if (handledEvents.has(eventId)) return false;
   handledEvents.add(eventId);
@@ -20,14 +21,16 @@ function firstDelivery(eventId: string) {
   return true;
 }
 
-/** Runs turns for one thread in order, so a follow-up waits for the current turn. */
-function enqueue(key: string, task: () => Promise<void>) {
+function enqueue(key: string, task: () => Promise<void>): Promise<void> {
   const previous = threadQueues.get(key) ?? Promise.resolve();
   const current = previous.catch(() => undefined).then(task);
   threadQueues.set(key, current);
-  void current.finally(() => {
-    if (threadQueues.get(key) === current) threadQueues.delete(key);
-  });
+  void current
+    .catch(() => undefined)
+    .then(() => {
+      if (threadQueues.get(key) === current) threadQueues.delete(key);
+    });
+  return current;
 }
 
 interface Inbound {
@@ -47,6 +50,7 @@ function handle(inbound: Inbound) {
       channel: inbound.channel,
       threadTs: inbound.threadTs,
     };
+    thread.lastActive = Date.now();
     await saveThread(key, thread);
 
     const status = await app.client.chat.postMessage({
@@ -73,6 +77,9 @@ function handle(inbound: Inbound) {
       reply = "Something went wrong while I was working on this. Check the Phrax logs.";
     }
 
+    thread.lastActive = Date.now();
+    await saveThread(key, thread);
+
     if (status.ts) await app.client.chat.delete({ channel: inbound.channel, ts: status.ts }).catch(() => undefined);
     await app.client.chat.postMessage({
       channel: inbound.channel,
@@ -80,7 +87,7 @@ function handle(inbound: Inbound) {
       text: reply.slice(0, 3_000),
       blocks: [{ type: "markdown", text: reply.slice(0, 12_000) }],
     });
-  });
+  }).catch((error) => app.logger.error(error));
 }
 
 let botUserId = "";
@@ -100,7 +107,6 @@ app.event("app_mention", async ({ event, body }) => {
 
 app.message(async ({ message, body }) => {
   if (message.subtype !== undefined || message.bot_id || !message.text?.trim()) return;
-  // Mentions arrive as app_mention events too.
   if (message.text.includes(`<@${botUserId}>`)) return;
 
   const threadTs = message.thread_ts ?? message.ts;
@@ -122,6 +128,10 @@ app.error(async (error) => {
 });
 
 await loadThreads();
+await startDailySweep(
+  (key, task) => enqueue(key, task),
+  (error) => app.logger.error(error),
+);
 botUserId = (await app.client.auth.test()).user_id ?? "";
 await app.start(config.port);
 app.logger.info(`Phrax is listening on port ${config.port} at /slack/events`);

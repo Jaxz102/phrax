@@ -1,10 +1,10 @@
 import { execFile } from "node:child_process";
-import { mkdir, rename, rm } from "node:fs/promises";
-import { join } from "node:path";
+import { copyFile, mkdir, utimes, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 import { promisify } from "node:util";
 
 import { config } from "./config.ts";
-import type { ThreadPaths } from "./store.ts";
+import { sharedPaths, withLock } from "./store.ts";
 
 const execFileAsync = promisify(execFile);
 const repositoryPattern = /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/u;
@@ -61,7 +61,7 @@ function remoteUrl(repository: Repository) {
  * variables, so it is never written to a repository config or shown in argv.
  * Global and system Git config are ignored so host settings cannot interfere.
  */
-async function git(args: string[], options: { cwd?: string; authenticated?: boolean } = {}) {
+export async function git(args: string[], options: { cwd?: string; authenticated?: boolean } = {}) {
   const env: NodeJS.ProcessEnv = {
     PATH: process.env.PATH,
     HOME: process.env.HOME,
@@ -117,34 +117,55 @@ export async function getDefaultBranch(repository: Repository) {
   return metadata.default_branch;
 }
 
+export function mirrorPath(fullName: string) {
+  const [owner, repo] = fullName.toLowerCase().split("/") as [string, string];
+  return join(sharedPaths.mirrors, owner, `${repo}.git`);
+}
+
 /**
- * Shallow-clones the latest commit (no history) into a host-only staging
- * directory, configures it there, then moves it into the workspace. Git never
- * runs from the host inside a directory the agent could have touched, and
- * rename fails rather than following anything the agent placed at the target
- * path.
+ * Fetches the branch tip (depth 1) into the repository's shared bare mirror,
+ * then checks it out at destination, which must not exist yet. The checkout
+ * borrows the mirror's objects through objects/info/alternates instead of
+ * copying them; `git clone --shared` can't do this from a shallow source.
+ * The sandbox can read the mirror but not write it, so host Git only ever
+ * runs in directories the agent cannot have touched.
  */
-export async function cloneRepository(repository: Repository, baseBranch: string, paths: ThreadPaths, directory: string) {
-  const staged = join(paths.staging, directory);
-  const target = join(paths.workspace, directory);
-  await rm(staged, { recursive: true, force: true });
-  await mkdir(paths.staging, { recursive: true });
-  await git(["clone", "--depth", "1", "--branch", baseBranch, "--single-branch", remoteUrl(repository), staged], {
-    authenticated: true,
+export async function checkoutRepository(repository: Repository, branch: string, destination: string) {
+  const ref = `refs/heads/${branch}`;
+  await git(["check-ref-format", ref]).catch(() => {
+    throw new Error(`Invalid branch name ${JSON.stringify(branch)}.`);
   });
-  // No credentials are stored, so the workspace cannot reach GitHub with the token.
-  await git(["config", "user.name", "Phrax"], { cwd: staged });
-  await git(["config", "user.email", "phrax[bot]@users.noreply.github.com"], { cwd: staged });
-  const head = await git(["rev-parse", "HEAD"], { cwd: staged });
-  try {
-    await rename(staged, target);
-  } catch (error) {
-    await rm(staged, { recursive: true, force: true });
-    const code = (error as NodeJS.ErrnoException).code;
-    if (code === "EEXIST" || code === "ENOTEMPTY" || code === "ENOTDIR") {
-      throw new Error(`${directory} already exists in the working directory. Move or delete it, then try again.`);
-    }
-    throw error;
-  }
-  return head;
+  const mirror = mirrorPath(repository.fullName);
+  return withLock(mirror, async () => {
+    await mkdir(dirname(mirror), { recursive: true });
+    await git(["init", "--quiet", "--bare", mirror]);
+    // Thread clones depend on these objects, so gc must never prune them.
+    await git(["config", "gc.pruneExpire", "never"], { cwd: mirror });
+    await git(["fetch", "--quiet", "--depth=1", "--no-tags", remoteUrl(repository), `+${ref}:${ref}`], {
+      cwd: mirror,
+      authenticated: true,
+    });
+    const head = await git(["rev-parse", "--verify", `${ref}^{commit}`], { cwd: mirror });
+    const now = new Date();
+    await utimes(mirror, now, now);
+
+    await git(["init", "--quiet", "--template=", `--initial-branch=${branch}`, destination]);
+    const dotGit = join(destination, ".git");
+    await mkdir(join(dotGit, "objects", "info"), { recursive: true });
+    await writeFile(join(dotGit, "objects", "info", "alternates"), `${join(mirror, "objects")}\n`);
+    await copyFile(join(mirror, "shallow"), join(dotGit, "shallow")).catch((error: NodeJS.ErrnoException) => {
+      // A repository whose only commit is its root has no shallow boundary.
+      if (error.code !== "ENOENT") throw error;
+    });
+    const local = { cwd: destination };
+    await git(["remote", "add", "origin", remoteUrl(repository)], local);
+    await git(["update-ref", `refs/remotes/origin/${branch}`, head], local);
+    await git(["update-ref", ref, head], local);
+    await git(["config", `branch.${branch}.remote`, "origin"], local);
+    await git(["config", `branch.${branch}.merge`, ref], local);
+    await git(["config", "user.name", "Phrax"], local);
+    await git(["config", "user.email", "phrax[bot]@users.noreply.github.com"], local);
+    await git(["reset", "--quiet", "--hard", head], local);
+    return head;
+  });
 }
