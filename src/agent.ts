@@ -1,20 +1,23 @@
 import { readFileSync } from "node:fs";
 import { mkdir } from "node:fs/promises";
 import { homedir } from "node:os";
-import { join } from "node:path";
+import { join, posix } from "node:path";
 
 import {
   createSdkMcpServer,
   query,
   tool,
   type CanUseTool,
+  type HookCallback,
   type SDKMessage,
 } from "@anthropic-ai/claude-agent-sdk";
 import { z } from "zod";
 
 import { appRoot, config } from "./config.ts";
-import { cloneRepository, getDefaultBranch, normalizeFullName, resolveRepository, type Repository } from "./github.ts";
-import { saveThread, threadPaths, type ThreadState } from "./store.ts";
+import { snapshotDependencies } from "./dependencies.ts";
+import { getDefaultBranch, normalizeFullName, resolveRepository, type Repository } from "./github.ts";
+import { saveThread, sharedPaths, threadPaths, type ThreadState } from "./store.ts";
+import { prepareRepository } from "./workspace.ts";
 
 function repositoryInstructions() {
   const named = Object.entries(config.repositories);
@@ -99,7 +102,10 @@ function describeToolUse(name: string, input: Record<string, unknown>): string {
 export async function runTurn(turn: Turn): Promise<string> {
   const { key, thread } = turn;
   const paths = threadPaths(key);
-  await Promise.all([paths.workspace, paths.tmp, paths.cache].map((dir) => mkdir(dir, { recursive: true })));
+  const cache = sharedPaths.cache;
+  await Promise.all(
+    [paths.workspace, paths.tmp, paths.claudeConfig, cache].map((dir) => mkdir(dir, { recursive: true })),
+  );
 
   const phrax = createSdkMcpServer({
     name: "phrax",
@@ -129,10 +135,18 @@ export async function runTurn(turn: Turn): Promise<string> {
             throw new Error(`./${directory} already holds another repository in this thread.`);
           }
           const baseBranch = args.baseBranch?.trim() || (await getDefaultBranch(repository));
-          const head = await cloneRepository(repository, baseBranch, paths, directory);
-          cloned[repository.fullName] = { directory, baseBranch };
+          const { head, packages, restored } = await prepareRepository(repository, baseBranch, paths, directory);
+          cloned[repository.fullName] = { directory, baseBranch, packages };
           await saveThread(key, thread);
-          return text(`Cloned ${repository.fullName} at ${baseBranch} (${head}) into ./${directory}.`);
+          const lines = [`Cloned ${repository.fullName} at ${baseBranch} (${head}) into ./${directory}.`];
+          if (restored.length) {
+            const where = restored.map((dir) => `./${posix.join(directory, dir)}`).join(", ");
+            lines.push(
+              `node_modules was restored from a cached install with the same lockfile in ${where}. ` +
+                "Don't reinstall there (npm ci would delete it); install only if something turns out to be missing.",
+            );
+          }
+          return text(lines.join("\n"));
         },
       ),
     ],
@@ -147,6 +161,18 @@ export async function runTurn(turn: Turn): Promise<string> {
     };
   };
 
+  // Once an install finishes, snapshot node_modules for other threads.
+  const snapshotHook: HookCallback = async () => {
+    for (const [fullName, repository] of Object.entries(thread.repositories ?? {})) {
+      if (!repository.packages?.length) continue;
+      const checkout = join(paths.workspace, repository.directory);
+      await snapshotDependencies(fullName, checkout, repository.packages, paths.workspace).catch((error) =>
+        console.warn(`Could not snapshot node_modules for ${fullName}:`, error),
+      );
+    }
+    return {};
+  };
+
   const home = homedir();
   const messages = query({
     prompt: turn.text,
@@ -156,15 +182,12 @@ export async function runTurn(turn: Turn): Promise<string> {
       cwd: paths.workspace,
       resume: thread.sessionId,
       systemPrompt: { type: "preset", preset: "claude_code", append: instructions },
-      // Don't load settings, hooks, or CLAUDE.md from the host or the cloned
-      // repository: repository settings could run hooks outside the sandbox.
       settingSources: [],
       tools: ["Bash", "Read", "Edit", "Write", "Glob", "Grep", "TodoWrite"],
       mcpServers: { phrax },
-      // File edits inside the working directory are accepted and sandboxed
-      // Bash runs freely; every other tool use goes to canUseTool.
       permissionMode: "acceptEdits",
       canUseTool,
+      hooks: { PostToolUse: [{ matcher: "Bash", hooks: [snapshotHook], timeout: 600 }] },
       sandbox: {
         enabled: true,
         failIfUnavailable: true,
@@ -172,9 +195,12 @@ export async function runTurn(turn: Turn): Promise<string> {
         allowUnsandboxedCommands: false,
         network: { allowedDomains: [...defaultAllowedDomains, ...config.extraAllowedDomains] },
         filesystem: {
-          allowWrite: [paths.tmp, paths.cache],
+          allowWrite: [paths.tmp, cache],
+          // Other threads' workspaces and every session transcript stay hidden.
+          allowRead: [paths.workspace, paths.tmp],
           denyRead: [
             appRoot,
+            sharedPaths.threads,
             join(config.dataDir, "state.json"),
             join(home, ".ssh"),
             join(home, ".aws"),
@@ -187,17 +213,23 @@ export async function runTurn(turn: Turn): Promise<string> {
         },
         credentials: { envVars: [{ name: "ANTHROPIC_API_KEY", mode: "deny" }] },
       },
-      // Replace the inherited environment so the GitHub and Slack tokens never
-      // reach the agent or its commands.
+
       env: {
         PATH: process.env.PATH,
         HOME: home,
         LANG: process.env.LANG ?? "en_US.UTF-8",
         ANTHROPIC_API_KEY: config.anthropicApiKey,
         CLAUDE_AGENT_SDK_CLIENT_APP: "phrax/0.1.0",
+        CLAUDE_CONFIG_DIR: paths.claudeConfig,
         TMPDIR: paths.tmp,
-        XDG_CACHE_HOME: paths.cache,
-        npm_config_cache: join(paths.cache, "npm"),
+        XDG_CACHE_HOME: cache,
+        npm_config_cache: join(cache, "npm"),
+        npm_config_store_dir: join(cache, "pnpm"),
+        YARN_CACHE_FOLDER: join(cache, "yarn"),
+        PIP_CACHE_DIR: join(cache, "pip"),
+        UV_CACHE_DIR: join(cache, "uv"),
+        GOMODCACHE: join(cache, "go", "mod"),
+        GOCACHE: join(cache, "go", "build"),
         GIT_TERMINAL_PROMPT: "0",
       },
       maxTurns: 200,

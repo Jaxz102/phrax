@@ -22,11 +22,7 @@ if (!fromAppRoot.startsWith("..")) {
   throw new Error(`PHRAX_DATA_DIR (${dataDir}) must be outside ${appRoot}.`);
 }
 
-/**
- * Named repositories from `<NAME>_REPOSITORY` variables, e.g.
- * BACKEND_REPOSITORY=acme/api becomes { backend: "acme/api" }. PHRAX_* and
- * GITHUB_* variables are skipped (GITHUB_REPOSITORY is set by GitHub Actions).
- */
+
 function namedRepositories(): Record<string, string> {
   const repositories: Record<string, string> = {};
   for (const [key, value] of Object.entries(process.env)) {
@@ -53,7 +49,6 @@ export const config = {
   repositories: namedRepositories(),
 
   dataDir,
-  /** Extra domains the sandboxed Bash tool may reach, comma-separated. */
   extraAllowedDomains: (optional("PHRAX_ALLOWED_DOMAINS") ?? "")
     .split(",")
     .map((domain) => domain.trim())

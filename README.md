@@ -15,7 +15,7 @@ It is one Node process built on the
 ```text
 Slack @mention ──> Bolt (/slack/events) ──> Agent SDK query()  (resumed per thread)
                                                │
-                         prepare_repository ───┤  host clones each repo into ./<name> in the thread workspace
+                         prepare_repository ───┤  host checks each repo out into ./<name> from a shared mirror
                                                │
                sandboxed Bash / Read / Edit ───┘  inspect, edit, test, reply in the thread
 ```
@@ -24,8 +24,14 @@ Slack @mention ──> Bolt (/slack/events) ──> Agent SDK query()  (resumed 
   in `~/.phrax/state.json`, and each new message resumes it.
 - **Sandboxed commands.** The agent's Bash tool runs in the Agent SDK sandbox
   (Seatbelt on macOS, bubblewrap on Linux). It can write only to the thread
-  workspace and reach only the package-registry hosts in `src/agent.ts`.
-  File tools outside the workspace are denied.
+  workspace and the shared package cache, can't read other threads, and can
+  reach only the package-registry hosts in `src/agent.ts`. File tools outside
+  the workspace are denied.
+- **Clones and installs are shared.** Each repository has one shallow bare
+  mirror in `~/.phrax/mirrors/`; a thread's checkout borrows its objects
+  instead of copying them. Package managers share `~/.phrax/cache/`. Once an
+  install finishes, `node_modules` is snapshotted under a hash of the lockfile,
+  and later checkouts with the same hash get a copy-on-write copy.
 - **The GitHub token stays on the host.** The agent's environment is replaced
   with a short allowlist, so `GITHUB_TOKEN` and the Slack secrets never reach
   it. Cloning and the GitHub API run in `src/github.ts`.
@@ -92,8 +98,10 @@ Use a separate Slack app for development so production keeps its Request URL.
 Run `npm start` as a long-lived process on a host with a public HTTPS URL,
 such as a VM, Fly.io, Railway, or Render. Serverless functions are not a good
 fit because a turn can run for many minutes. Keep `PHRAX_DATA_DIR` on a
-persistent disk: it holds the thread workspaces and session state. Agent SDK
-session transcripts live in `~/.claude/projects/`, so persist that too.
+persistent disk: it holds the thread workspaces, session state and
+transcripts, mirrors, snapshots, and the package cache. Copy-on-write copies
+need APFS (macOS) or Btrfs/XFS (Linux); elsewhere snapshots fall back to a
+full copy.
 
 ## Operational notes
 
@@ -102,8 +110,10 @@ session transcripts live in `~/.claude/projects/`, so persist that too.
   what users can call it in Slack. Restart Phrax after changing them.
 - A thread keeps its clones, so follow-ups can reuse them or add another
   repository. Use a fresh Slack thread for an unrelated task.
-- Thread workspaces are not cleaned up automatically. Delete old directories
-  under `~/.phrax/threads/` when you no longer need them.
+- At startup and just after each local midnight, Phrax deletes threads not
+  active today (workspace, session, and state), mirrors no remaining thread
+  uses, and snapshots not used today. A reply in a deleted thread starts a new
+  session, and needs an @mention in channels. The package cache is kept.
 - Set `PHRAX_MAX_BUDGET_USD` to cap spend per turn.
 - To let sandboxed commands reach more hosts (a private registry, for
   example), add them to `PHRAX_ALLOWED_DOMAINS`.

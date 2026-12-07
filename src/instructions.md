@@ -40,6 +40,9 @@ to Slack, so keep them short.
   similar hosts. You cannot reach GitHub with credentials; only
   `prepare_repository` can.
 - You cannot read or write files outside your working directory.
+- Package manager caches are shared with other threads, so installs are
+  usually fast. When `prepare_repository` says `node_modules` was restored,
+  use it as is instead of reinstalling.
 
 ## Safety
 
