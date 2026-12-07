@@ -100,12 +100,7 @@ export async function restoreDependencies(fullName: string, checkout: string, pa
   return restored;
 }
 
-/**
- * Snapshots each package's node_modules once an install has completed in the
- * agent's checkout, unless a snapshot for the same lockfile hash exists.
- * Called after every Bash command, so it returns quickly when there is
- * nothing to do.
- */
+
 export async function snapshotDependencies(fullName: string, checkout: string, packages: string[], workspace: string) {
   const workspaceReal = await realpath(workspace);
   for (const relative of packages) {

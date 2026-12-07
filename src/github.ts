@@ -122,14 +122,7 @@ export function mirrorPath(fullName: string) {
   return join(sharedPaths.mirrors, owner, `${repo}.git`);
 }
 
-/**
- * Fetches the branch tip (depth 1) into the repository's shared bare mirror,
- * then checks it out at destination, which must not exist yet. The checkout
- * borrows the mirror's objects through objects/info/alternates instead of
- * copying them; `git clone --shared` can't do this from a shallow source.
- * The sandbox can read the mirror but not write it, so host Git only ever
- * runs in directories the agent cannot have touched.
- */
+
 export async function checkoutRepository(repository: Repository, branch: string, destination: string) {
   const ref = `refs/heads/${branch}`;
   await git(["check-ref-format", ref]).catch(() => {
